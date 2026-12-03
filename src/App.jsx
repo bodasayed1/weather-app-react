@@ -8,9 +8,10 @@ import { Route, Routes } from "react-router";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Favorites from "./pages/Favorites";
+import NotFound from "./components/NotFound";
 
 function App() {
-   const [selectedCity, setSelectedCity] = useState(null);
+  const [selectedCity, setSelectedCity] = useState(null);
 
   return (
     <div className="min-h-screen bg-sky-page text-navy dark:bg-navy dark:text-white">
@@ -18,7 +19,11 @@ function App() {
         <Navbar onOpenFavorites={() => setSelectedCity(null)} />
         <Routes>
           <Route path="/" element={<Home selectedCity={selectedCity} />} />
-          <Route path="/favorites" element={<Favorites onSelect={setSelectedCity} />} />
+          <Route
+            path="/favorites"
+            element={<Favorites onSelect={setSelectedCity} />}
+          />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </div>
