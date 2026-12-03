@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy: #0b1a33;
+  --color-navy-card: #14284b;
+  --color-navy-line: #27406b;
+
+  --color-sky-page: #e3f1fb;
+  --color-sky-line: #b9d8ef;
+}
